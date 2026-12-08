@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Work Time & OT Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <h1>WorkTime <span>OT</span></h1>
+    <p>အလုပ်ချိန်နှင့် OT မှတ်တမ်း</p>
+  </div>
+  <div class="header-icon">⏱️</div>
+</header>
+
+<main class="container">
+
+  <section class="month-section">
+    <label>မှတ်တမ်းကြည့်မည့်လ</label>
+    <input type="month" id="monthFilter">
+  </section>
+
+  <section class="summary-grid">
+    <div class="summary-card">
+      <small>အလုပ်ဆင်းရက်</small>
+      <h2 id="workDays">0</h2>
+      <span>Days</span>
+    </div>
+    <div class="summary-card">
+      <small>အလုပ်ချိန်စုစုပေါင်း</small>
+      <h2 id="totalWork">0.0</h2>
+      <span>Hours</span>
+    </div>
+    <div class="summary-card highlight">
+      <small>OT စုစုပေါင်း</small>
+      <h2 id="totalOT">0.0</h2>
+      <span>Hours</span>
+    </div>
+    <div class="summary-card">
+      <small>ပျမ်းမျှအလုပ်ချိန်</small>
+      <h2 id="averageWork">0.0</h2>
+      <span>Hours / Day</span>
+    </div>
+  </section>
+
+  <section class="ot-summary">
+    <h3>OT အမျိုးအစား စုစုပေါင်း</h3>
+    <div class="ot-line">
+      <span>OT 1.5x</span>
+      <strong id="ot15">0.0 နာရီ</strong>
+    </div>
+    <div class="ot-line">
+      <span>OT 2x</span>
+      <strong id="ot2">0.0 နာရီ</strong>
+    </div>
+    <div class="ot-line">
+      <span>OT 3x</span>
+      <strong id="ot3">0.0 နာရီ</strong>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h3>📝 နေ့စဉ်အလုပ်ချိန် မှတ်တမ်း</h3>
+
+    <form id="workForm">
+
+      <label>ရက်စွဲ</label>
+      <input type="date" id="workDate" required>
+
+      <div class="form-grid">
+        <div>
+          <label>အလုပ်ဝင်ချိန်</label>
+          <input type="time" id="startTime" value="08:30">
+        </div>
+        <div>
+          <label>အလုပ်ဆင်းချိန်</label>
+          <input type="time" id="endTime" value="17:30">
+        </div>
+      </div>
+
+      <label>နားချိန် (မိနစ်)</label>
+      <input type="number" id="breakTime" value="60" min="0">
+
+      <div class="calculated">
+        <span>အလုပ်လုပ်ချိန်</span>
+        <strong id="calculatedWork">8.00 နာရီ</strong>
+      </div>
+
+      <h4>OT နာရီ မှတ်တမ်း</h4>
+
+      <div class="form-grid">
+        <div>
+          <label>OT 1.5x</label>
+          <input type="number" id="ot15Input" value="0" min="0" step="0.5">
+        </div>
+        <div>
+          <label>OT 2x</label>
+          <input type="number" id="ot2Input" value="0" min="0" step="0.5">
+        </div>
+      </div>
+
+      <label>OT 3x</label>
+      <input type="number" id="ot3Input" value="0" min="0" step="0.5">
+
+      <label>အခြေအနေ</label>
+      <select id="status">
+        <option value="work">အလုပ်ဆင်း</option>
+        <option value="leave">ခွင့်ယူ</option>
+        <option value="holiday">နားရက်</option>
+        <option value="absent">ပျက်ကွက်</option>
+      </select>
+
+      <label>မှတ်ချက်</label>
+      <textarea id="note" placeholder="မှတ်ချက်ရေးရန်..."></textarea>
+
+      <button type="submit" id="saveButton" class="save-btn">
+        မှတ်တမ်းသိမ်းမည်
+      </button>
+
+      <button type="button" id="cancelEdit" class="cancel-btn hidden">
+        မပြင်တော့ပါ
+      </button>
+    </form>
+  </section>
+
+  <section class="records-section">
+    <div class="section-heading">
+      <h3>📅 နေ့စဉ်မှတ်တမ်း</h3>
+      <button id="exportBtn" class="export-btn">CSV ထုတ်မည် ↓</button>
+    </div>
+
+    <div id="recordsList"></div>
+  </section>
+
+  <section class="settings-section">
+    <h3>⚙️ အလုပ်ချိန် Settings</h3>
+    <label>ပုံမှန်အလုပ်စချိန်</label>
+    <input type="time" id="standardStart" value="08:30">
+
+    <label>ပုံမှန်အလုပ်ပြီးချိန်</label>
+    <input type="time" id="standardEnd" value="17:30">
+
+    <button id="saveSettings" class="settings-btn">
+      Settings သိမ်းမည်
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  WorkTime OT Tracker © 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
